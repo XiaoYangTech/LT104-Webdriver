@@ -113,12 +113,15 @@
       "brand": "狼途104网页驱动",
       "footer_links": {
         "operator": "https://www.yfyw.top",
-        "bilibili": "https://space.bilibili.com/413043448"
+        "bilibili": "https://space.bilibili.com/413043448",
+        "cnb": "https://cnb.cool/InspireWorks/LT104-Webdriver",
+        "github": "https://github.com/XiaoYangTech/LT104-Webdriver",
+        "star_prompt": "欢迎点个 Star 支持一下"
       },
       "local_profiles": 3,
       "navigation_items": 4,
       "primary_color": "#2196F3",
-      "design": "left navigation drawer + Material Design 2 workspace; full-height drawer and stretched light-mode card; landing hero removed",
+      "design": "left navigation drawer + Material Design 2 workspace; full-height drawer and stretched light-mode card; footer lists CNB and GitHub open-source links with Star prompt; landing hero removed",
       "nav_items": [
         "灯光模式",
         "音乐律动",
@@ -129,15 +132,15 @@
       "brand_mark": "Material Icons keyboard glyph",
       "license": "MIT",
       "layout": {
-        "scroll_height": 1272,
+        "scroll_height": 1295,
         "viewport_height": 1020,
-        "frame_bottom": 1271.67,
-        "drawer_bottom": 1271.67,
+        "frame_bottom": 1294.86,
+        "drawer_bottom": 1294.86,
         "modes_bottom": 1195.48,
         "light_main_bottom": 1195.48,
         "sidebar_reaches_page_bottom": true,
         "mode_card_matches_right_column_bottom": true,
-        "style_cache_version": "20270101-5"
+        "style_cache_version": "20270101-6"
       }
     },
     "webhid_live": {

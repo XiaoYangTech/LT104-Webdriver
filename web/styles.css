@@ -375,10 +375,13 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 7px 
 .backup-card { grid-column: auto; }
 
 /* ---------- Footer ---------- */
-.site-footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 18px; padding: 10px 24px 18px; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+.site-footer { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 10px 24px 18px; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--primary-dark); font-weight: 500; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
+.footer-repos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 7px; }
+.footer-sep { color: var(--muted-2); }
+.footer-star { margin-left: 3px; color: var(--muted-2); }
 
 /* ---------- Snackbar toasts ---------- */
 .toast-region { position: fixed; right: 20px; bottom: 20px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
@@ -444,6 +447,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 7px 
   .insight-grid .card { padding: 16px 14px; }
   .config-card { padding: 18px 16px; }
   .site-footer { padding: 10px 14px 16px; flex-direction: column; align-items: flex-start; }
+  .footer-repos { justify-content: flex-start; text-align: left; }
   .toast-region { left: 12px; right: 12px; bottom: 12px; align-items: stretch; }
   .toast { width: auto; }
 }

@@ -36,9 +36,13 @@ try {
   assert.equal(await page.locator("#nav-config small").textContent(), "JSON 导入导出");
   assert.equal((await page.locator("#nav-config").textContent()).includes("功能边界"), false);
   assert.equal(await page.locator(".drawer-foot").count(), 0);
-  assert.equal(await page.locator(".site-footer a").count(), 2);
+  assert.equal(await page.locator(".site-footer a").count(), 4);
   assert.equal(await page.locator('.site-footer a[href="https://www.yfyw.top"]').textContent(), "亿方运维");
   assert.equal(await page.locator('.site-footer a[href="https://space.bilibili.com/413043448"]').textContent(), "小杨聊科技");
+  assert.equal(await page.locator('.site-footer a[href="https://cnb.cool/InspireWorks/LT104-Webdriver"]').textContent(), "CNB");
+  assert.equal(await page.locator('.site-footer a[href="https://github.com/XiaoYangTech/LT104-Webdriver"]').textContent(), "GitHub");
+  const footerText = (await page.locator(".site-footer").textContent()).replace(/\s+/g, " ");
+  assert.match(footerText, /项目开源地址：.*CNB.*GitHub.*欢迎点个 Star 支持一下/);
   assert.equal(await page.locator("#activeModeName").textContent(), "随波逐流");
   assert.match(await page.locator("#packetHex").textContent(), /^07 ff ff 04 05 03 00 00/);
   assert.equal(await page.locator("#draftBadge").textContent(), "未同步");
