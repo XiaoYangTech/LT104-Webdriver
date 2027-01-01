@@ -1,0 +1,93 @@
+
+void FUN_0041c590(int param_1,int param_2)
+
+{
+  void *pvVar1;
+  uint uVar2;
+  undefined *this;
+  int iVar3;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 *puVar7;
+  int iVar8;
+  uint uVar9;
+  char cVar10;
+  int *piVar11;
+  uint local_28;
+  int local_24;
+  undefined8 local_20;
+  int local_18;
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  puStack_c = &LAB_005325a8;
+  local_10 = ExceptionList;
+  uVar2 = DAT_0055d00c ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  local_24 = param_1;
+  local_20 = 0;
+  local_18 = 0;
+  piVar11 = (int *)&local_20;
+  local_8 = 0;
+  local_14 = uVar2;
+  this = FUN_0040a6d0();
+  iVar3 = FUN_00406e70(this,param_2,piVar11);
+  if (0 < iVar3) {
+    uVar9 = 0;
+    iVar8 = 4;
+    if (0 < iVar3) {
+      iVar6 = local_20._4_4_ - (int)(void *)local_20;
+      iVar5 = (int)(void *)local_20;
+      do {
+        if ((uint)(iVar6 >> 2) <= uVar9) {
+                    /* WARNING: Subroutine does not return */
+          std::_Xout_of_range("invalid vector<T> subscript");
+        }
+        pvVar1 = *(void **)(iVar5 + uVar9 * 4);
+        if (pvVar1 != (void *)0x0) {
+          if (*(int *)((int)pvVar1 + 8) == 2) {
+            local_28 = *(uint *)((int)pvVar1 + 0x10);
+            uVar4 = FUN_004378d0(&local_28);
+            *(char *)(local_24 + iVar8) = (char)uVar4;
+            iVar5 = *(int *)((int)pvVar1 + 0x14);
+            cVar10 = '\0';
+LAB_0041c686:
+            uVar4 = FUN_0041cf90(cVar10,iVar5);
+            *(char *)(local_24 + 1 + iVar8) = (char)uVar4;
+            iVar8 = iVar8 + 2;
+          }
+          else if (*(int *)((int)pvVar1 + 8) == 3) {
+            local_28 = *(uint *)((int)pvVar1 + 0x10);
+            uVar4 = FUN_004378d0(&local_28);
+            *(char *)(local_24 + iVar8) = (char)uVar4;
+            iVar5 = *(int *)((int)pvVar1 + 0x14);
+            cVar10 = '\x01';
+            goto LAB_0041c686;
+          }
+          puVar7 = (undefined4 *)(*(int *)((int)pvVar1 + 0x18) + -0x10);
+          LOCK();
+          piVar11 = (int *)(*(int *)((int)pvVar1 + 0x18) + -4);
+          iVar5 = *piVar11;
+          *piVar11 = *piVar11 + -1;
+          UNLOCK();
+          if (iVar5 == 1 || iVar5 + -1 < 0) {
+            (**(code **)(*(int *)*puVar7 + 4))(puVar7,uVar2);
+          }
+          FUN_00445d16(pvVar1);
+          iVar5 = (int)(void *)local_20;
+        }
+        uVar9 = uVar9 + 1;
+      } while ((int)uVar9 < iVar3);
+    }
+  }
+  if ((void *)local_20 != (void *)0x0) {
+    FUN_00403810((void *)local_20,local_18 - (int)(void *)local_20 >> 2);
+  }
+  ExceptionList = local_10;
+  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return;
+}
+

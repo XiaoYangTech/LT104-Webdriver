@@ -1,0 +1,33 @@
+
+void __thiscall FUN_0041a6e0(void *this,int param_1)
+
+{
+  undefined *this_00;
+  undefined4 extraout_ECX;
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  undefined4 local_48;
+  undefined1 local_44;
+  undefined1 local_43;
+  undefined1 local_42;
+  
+  iVar1 = (int)((float)param_1 * *(float *)((int)this + 0x5c8));
+  if (0xff < iVar1) {
+    iVar1 = 0xff;
+  }
+  XYUI::KeyboardCtrl::ResetAllItemsColor(*(KeyboardCtrl **)((int)this + 0x358),0xffff00);
+  memset((void *)((int)&local_48 + 1),0,0x40);
+  local_43 = *(undefined1 *)((int)this + 0x5c4);
+  puVar2 = &local_48;
+  local_48 = 0x67452307;
+  local_44 = 0x89;
+  uVar4 = *(uint *)((int)this + 0x490);
+  local_42 = (undefined1)iVar1;
+  uVar3 = extraout_ECX;
+  this_00 = FUN_0040dbe0();
+  FUN_004361d0(this_00,puVar2,uVar3,uVar4);
+  return;
+}
+

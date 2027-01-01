@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2196f3">
+  <meta name="description" content="狼途 LT104 网页驱动：通过 WebHID 直接连接键盘，调节固件内置灯效、亮度与速度。">
+  <title>LT104 驱动中心 · 狼途网页驱动</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%232196f3'/%3E%3Cpath d='M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2v-2zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20270101-4">
+  <link rel="stylesheet" href="phase2.css?v=20270101-4">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到主工作区</a>
+
+  <div class="app-frame" id="appFrame" data-active-view="light">
+    <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="关闭导航" hidden></button>
+
+    <aside class="app-drawer" id="appDrawer" aria-label="主导航">
+      <div class="drawer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2v-2zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text"><strong>狼途104网页驱动</strong><small>DRIVER CENTER</small></span>
+      </div>
+
+      <div class="drawer-device">
+        <span class="drawer-device-dot" aria-hidden="true"></span>
+        <div><strong>狼途 LT104</strong><small>1A2C:8280 · WebHID</small></div>
+      </div>
+
+      <nav class="drawer-nav" aria-label="功能导航">
+        <span class="nav-label">灯光与律动</span>
+        <button class="nav-item" type="button" data-view="light" id="nav-light" aria-current="page">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21h6v-1.5H9V21zm3-19a8 8 0 0 0-5 14.25V18h10v-1.75A8 8 0 0 0 12 2zm3.85 13.1-.85.62V17h-6v-1.28l-.85-.62A6.5 6.5 0 1 1 18.5 10a6.47 6.47 0 0 1-2.65 5.1z"/></svg></span>
+          <span class="nav-text"><strong>灯光模式</strong><small>19 种固件灯效与参数</small></span>
+        </button>
+        <button class="nav-item p2-tab" type="button" role="tab" id="p2-tab-audio" data-p2-tab="audio" aria-controls="p2-pane-audio" aria-selected="true" tabindex="0">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span>
+          <span class="nav-text"><strong>音乐律动</strong><small>实时音频幅度驱动</small></span>
+        </button>
+        <button class="nav-item p2-tab" type="button" role="tab" id="p2-tab-macros" data-p2-tab="macros" aria-controls="p2-pane-macros" aria-selected="false" tabindex="-1">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></span>
+          <span class="nav-text"><strong>宏与改键</strong><small>动作槽、内置快捷、重映射</small></span>
+        </button>
+
+        <span class="nav-label">本机配置</span>
+        <button class="nav-item" type="button" data-view="config" id="nav-config">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span>
+          <span class="nav-text"><strong>配置与备份</strong><small>JSON 导入导出</small></span>
+        </button>
+      </nav>
+
+    </aside>
+
+    <div class="app-main">
+      <header class="app-bar">
+        <button class="icon-btn menu-btn" id="drawerToggle" type="button" aria-label="打开导航" aria-controls="appDrawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+        <div class="app-bar-heading">
+          <h1 id="pageTitle">灯光模式</h1>
+          <span id="pageSubtitle">固件内置灯效 · 实时预演与写入</span>
+        </div>
+        <div class="app-bar-actions">
+          <span class="connection-state" id="connectionState" data-state="disconnected">
+            <i aria-hidden="true"></i><span id="connectionLabel">键盘未连接</span>
+          </span>
+          <button class="btn btn-connect" id="connectBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 12.5 11 15l4.5-5.5M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>
+            <span id="connectBtnLabel">连接键盘</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content" id="workspace">
+        <div class="boot-error" id="bootError" hidden role="alert">
+          <strong>界面脚本没有完整加载</strong>
+          <span>请按 Ctrl+F5 强制刷新当前页面；同时确认本地服务仍在运行：<code>python -m http.server 8765 --bind 127.0.0.1 --directory web</code>。</span>
+        </div>
+
+        <!-- ======================= 灯光模式 ======================= -->
+        <section class="app-view" id="view-light" data-view-panel="light" aria-label="灯光模式">
+          <div class="light-toolbar card">
+            <div class="toolbar-label">
+              <span class="section-kicker">配置方案</span>
+              <p>三套本地方案保存在浏览器，不会自动写入或读取设备配置槽。</p>
+            </div>
+            <div class="profile-tabs" id="profileTabs" role="tablist" aria-label="选择本地预设"></div>
+          </div>
+
+          <div class="light-layout">
+            <article class="card modes-panel">
+              <header class="panel-head">
+                <div>
+                  <span class="section-index">01</span>
+                  <h2>选择灯效</h2>
+                </div>
+                <span class="count-pill">19 种</span>
+              </header>
+              <p class="panel-desc">写入的是固件模式值，不是列表序号。</p>
+              <div class="mode-grid" id="modeList" role="listbox" aria-label="灯效模式"></div>
+            </article>
+
+            <div class="light-main">
+              <article class="card stage-card">
+                <div class="stage-head">
+                  <div>
+                    <span class="stage-kicker">实时灯效预演</span>
+                    <h2><span id="stageModeName">随波逐流</span><small id="stageModeEn">DRIFTING</small></h2>
+                  </div>
+                  <div class="stage-badges">
+                    <span class="badge" id="draftBadge">未同步</span>
+                    <span class="badge badge-ghost">网页预演</span>
+                  </div>
+                </div>
+
+                <div class="keyboard-bezel">
+                  <div class="keyboard-topline">
+                    <span class="case-brand">LANGTU <b>LT104</b></span>
+                    <span class="case-leds" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="case-knob" aria-hidden="true"></span>
+                  </div>
+                  <div class="keyboard" id="keyboard" role="img" aria-label="狼途 LT104 104 键灯效预览"></div>
+                  <div class="case-glow" aria-hidden="true"></div>
+                </div>
+
+                <div class="stage-footer">
+                  <p><span class="pulse-dot"></span>预演随所选模式与参数实时变化；物理灯效以键盘实际显示为准。</p>
+                  <div class="palette-dots" id="paletteDots" aria-hidden="true"></div>
+                </div>
+              </article>
+
+              <article class="card tuning-panel">
+                <header class="tuning-head">
+                  <div class="mode-emblem" id="modeEmblem" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="tuning-title">
+                    <span class="section-index">02</span>
+                    <h2><span id="activeModeName">随波逐流</span><small id="activeModeEn">DRIFTING</small></h2>
+                    <p id="activeModeNote">连续波纹横穿键区，官方默认模式。</p>
+                  </div>
+                  <div class="mode-id-chip"><small>MODE</small><strong id="modeIdText">05</strong></div>
+                </header>
+
+                <div class="tuning-controls">
+                  <div class="slider-row">
+                    <div class="slider-label">
+                      <label for="brightness">灯光亮度</label>
+                      <span>0–6 档 · 原版固件满档为 6</span>
+                    </div>
+                    <div class="slider-control">
+                      <button class="step-btn" type="button" data-step="brightness" data-delta="-1" aria-label="降低亮度">−</button>
+                      <input id="brightness" type="range" min="1" max="6" step="1" value="6" aria-describedby="brightnessHint">
+                      <button class="step-btn" type="button" data-step="brightness" data-delta="1" aria-label="提高亮度">＋</button>
+                      <output id="brightnessValue" for="brightness">06</output>
+                    </div>
+                  </div>
+
+                  <div class="slider-row">
+                    <div class="slider-label">
+                      <label for="speed">动态速度</label>
+                      <span>1–5 档 · 越快节奏越紧凑</span>
+                    </div>
+                    <div class="slider-control">
+                      <button class="step-btn" type="button" data-step="speed" data-delta="-1" aria-label="降低速度">−</button>
+                      <input id="speed" type="range" min="1" max="5" step="1" value="4">
+                      <button class="step-btn" type="button" data-step="speed" data-delta="1" aria-label="提高速度">＋</button>
+                      <output id="speedValue" for="speed">04</output>
+                    </div>
+                  </div>
+                  <p class="sr-only" id="brightnessHint">亮度数值越高键盘越亮。</p>
+                </div>
+
+                <div class="action-row">
+                  <button class="btn btn-quiet" id="resetBtn" type="button">恢复当前方案</button>
+                  <button class="btn btn-secondary" id="saveBtn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v6h8V4M8 20v-6h8v6"/></svg>
+                    保存到方案
+                  </button>
+                  <button class="btn btn-primary" id="applyBtn" type="button">
+                    <span class="btn-label">同步到键盘</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m-5-5 5 5-5 5"/></svg>
+                  </button>
+                </div>
+                <p class="sync-line" id="syncLine"><span class="sync-dot" aria-hidden="true"></span><span class="sync-text">先在浏览器里连接 LT104，再同步灯效。</span></p>
+              </article>
+
+              <div class="insight-grid">
+                <article class="card packet-panel">
+                  <header class="mini-head">
+                    <div><span class="section-index">03</span><h3>当前报文</h3></div>
+                    <span class="mini-tag">RID 7 · Feature 7 B</span>
+                  </header>
+                  <div class="packet-fields" aria-label="64 字节灯光报文结构">
+                    <span class="field field-magic" data-tip="Feature Report ID 7">07</span>
+                    <span class="field field-magic" data-tip="固定字段">FF</span>
+                    <span class="field field-magic" data-tip="固定字段">FF</span>
+                    <span class="field field-mode" data-tip="模式减一">M−1</span>
+                    <span class="field field-bright" data-tip="亮度减一">B−1</span>
+                    <span class="field field-speed" data-tip="速度与色号合并减一">S−1</span>
+                    <span class="field field-color" data-tip="颜色选择">C</span>
+                    <span class="field field-dir" data-tip="方向">D</span>
+                    <span class="field field-zero" data-tip="零填充">00 …</span>
+                  </div>
+                  <code class="packet-hex" id="packetHex" aria-live="polite"></code>
+                  <div class="packet-legend">
+                    <span><i class="dot-magic"></i>报告 ID / 固定头</span>
+                    <span><i class="dot-mode"></i>模式</span>
+                    <span><i class="dot-bright"></i>亮度</span>
+                    <span><i class="dot-speed"></i>速度</span>
+                    <span><i class="dot-color"></i>颜色 / 方向</span>
+                  </div>
+                </article>
+
+                <article class="card status-panel">
+                  <header class="mini-head">
+                    <div><span class="section-index">04</span><h3>连接与写入</h3></div>
+                    <span class="mini-tag" id="transportTag">WebHID</span>
+                  </header>
+                  <dl class="device-facts">
+                    <div><dt>设备</dt><dd id="factName">尚未连接</dd></div>
+                    <div><dt>标识</dt><dd id="factIds">1A2C : 8280</dd></div>
+                    <div><dt>厂商集合</dt><dd id="factCollection">0xFF01 / Usage 1</dd></div>
+                    <div><dt>最近写入</dt><dd id="factLastSend">—</dd></div>
+                  </dl>
+                  <p class="status-note" id="statusNote">所有操作都在本机浏览器内完成，预设保存在本机 localStorage。</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================= 第二阶段视图 ======================= -->
+        <section class="phase2 app-view" id="studioPro" data-view-panel="phase2" aria-label="音乐律动与宏功能" hidden>
+          <div class="p2-pane" id="p2-pane-audio" role="tabpanel" aria-labelledby="p2-tab-audio">
+            <div class="p2-grid p2-grid-audio">
+              <div class="p2-copy card">
+                <span class="section-kicker">AUDIO REACTIVE</span>
+                <h3>真实音频驱动实时律动</h3>
+                <p>固件只接收实时幅度字节，音频采样由主机完成。推荐用“系统声音”直接跟随电脑正在播放的音乐：网页通过浏览器共享音频取得实时波形，按原驱动的 <code>|sample₁₆| ≫ 8 × gain</code> 计算 0–255 级幅度，以最高 50 Hz 发给键盘。</p>
+                <ul class="p2-notes">
+                  <li>先写入模式 21（音乐律动）；实时帧为 <code>07 23 45 67 89 mode level 00</code></li>
+                  <li><strong>系统声音</strong>：点击开始后在共享弹窗选择“整个屏幕”或标签页，并勾选“共享系统音频 / 共享标签页音频”；页面只保留音频轨道</li>
+                  <li>本地音频文件会在网页内播放并直接分析；麦克风用于环境声或测试；本页需要保持打开，浏览器关闭后不再发送幅度帧</li>
+                  <li>默认音乐模式 1、33 Hz、增益 ×1.0，与驱动初始值对应；增益上限 4.0</li>
+                </ul>
+                <div class="p2-form-grid">
+                  <label>信号源<select id="p2AudioSource" class="p2-select"><option value="system">系统声音（共享屏幕 / 标签页音频）</option><option value="mic">麦克风 / 环境声</option><option value="file">本地音频文件（网页内播放）</option></select></label>
+                  <label>音乐模式<select id="p2AudioMode" class="p2-select"></select></label>
+                  <label>发送频率<select id="p2AudioRate" class="p2-select"></select></label>
+                  <label>幅度增益 <output id="p2AudioGainValue" for="p2AudioGain">1.0</output><input id="p2AudioGain" type="range" min="0.5" max="4" step="0.1" value="1"></label>
+                  <label>音乐亮度<select id="p2AudioBrightness" class="p2-select"></select></label>
+                  <label>动态速度<select id="p2AudioSpeed" class="p2-select"></select></label>
+                </div>
+                <div class="p2-file-row" id="p2AudioFileRow" hidden>
+                  <label class="btn btn-secondary p2-file-btn" for="p2AudioFile">选择音频文件</label>
+                  <input id="p2AudioFile" type="file" accept="audio/*" class="sr-only">
+                  <span id="p2AudioFileName">未选择音频文件</span>
+                </div>
+                <div class="p2-buttons">
+                  <button type="button" class="btn btn-primary p2-needs-device" id="p2AudioStart">开启音乐模式并开始律动</button>
+                  <button type="button" class="btn btn-quiet" id="p2AudioStop">停止并恢复主灯效</button>
+                </div>
+                <p class="p2-status" id="p2AudioStatus">点击开始后按浏览器提示选择共享音频；系统声音需要在弹窗中勾选“共享系统音频 / 标签页音频”。</p>
+              </div>
+              <div class="p2-audio-card card">
+                <div class="p2-meter-head"><span>LIVE AMPLITUDE</span><strong id="p2AudioLevel">000</strong></div>
+                <div class="p2-meter" role="meter" aria-label="实时幅度" aria-valuemin="0" aria-valuemax="255"><div class="p2-meter-fill" id="p2AudioMeterFill"></div></div>
+                <div class="p2-meter-scale"><span>0</span><span>64</span><span>128</span><span>192</span><span>255</span></div>
+                <p class="p2-audio-eq">每帧只发送一个 0–255 的幅度字节。网页不会上传音频，采集只发生在当前标签页内存中。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p2-pane" id="p2-pane-macros" role="tabpanel" aria-labelledby="p2-tab-macros" hidden>
+            <div class="p2-grid p2-grid-macro">
+              <div class="p2-copy card">
+                <span class="section-kicker">MACROS &amp; REMAP</span>
+                <h3>最多 12 个动作槽的宏与改键</h3>
+                <p>已还原 <code>0x41ca90</code> 的动作流和 <code>0x411e30</code> 的配对块：宏与内置快捷各占一个 64 字节槽，最多 12 槽；单键改映射进 <code>0x99</code> 块的两个 12 字节数组。</p>
+                <ul class="p2-notes">
+                  <li>宏槽：<code>[00 00 key repeat]</code> + 最多 30 对 <code>(usage, delay)</code>；每对最高位区分按下/释放</li>
+                  <li>延时按 <code>0x41cf90</code> 量化；每步可设按住与间隔毫秒</li>
+                  <li>21 个报告按原驱动顺序发送，提交后等待 50 ms 再同步 <code>0x99</code> 配对块</li>
+                </ul>
+                <div class="p2-form-grid">
+                  <label>动作类型<select id="p2ActionKind" class="p2-select"><option value="macro">录制宏（按键序列）</option><option value="builtin">内置快捷功能</option><option value="remap">单键重映射</option></select></label>
+                  <label>触发键<select id="p2ActionKey" class="p2-select"></select></label>
+                </div>
+                <div id="p2KindMacro" class="p2-subpanel">
+                  <div class="p2-form-grid p2-form-grid-3">
+                    <label>重复次数<input id="p2MacroRepeat" class="p2-input" type="number" min="1" max="255" value="1"></label>
+                    <label>按住 ms<input id="p2MacroHold" class="p2-input" type="number" min="0" max="31000" value="30"></label>
+                    <label>间隔 ms<input id="p2MacroGap" class="p2-input" type="number" min="0" max="31000" value="20"></label>
+                  </div>
+                  <div class="p2-step-add"><label>步骤按键<select id="p2MacroStepKey" class="p2-select"></select></label><button type="button" class="btn btn-secondary" id="p2AddStep">＋ 添加步骤</button></div>
+                  <ul class="p2-step-list" id="p2StepList"></ul>
+                </div>
+                <div id="p2KindBuiltin" class="p2-subpanel" hidden>
+                  <label>内置快捷<select id="p2BuiltinId" class="p2-select"></select></label>
+                </div>
+                <div id="p2KindRemap" class="p2-subpanel" hidden>
+                  <label>映射为目标按键<select id="p2RemapTarget" class="p2-select"></select></label>
+                </div>
+                <div class="p2-buttons">
+                  <button type="button" class="btn btn-secondary" id="p2AddAction">＋ 加入动作列表</button>
+                  <button type="button" class="btn btn-quiet" id="p2ClearMacros">清空列表</button>
+                </div>
+                <p class="p2-status" id="p2MacroStatus">动作列表保存在本机；只有点击写入才发送。</p>
+              </div>
+              <div class="p2-macro-side card">
+                <div class="p2-side-head"><h4>待写入动作</h4><span class="p2-count" id="p2MacroCount">0 / 12 动作</span></div>
+                <ul class="p2-action-list" id="p2MacroList"></ul>
+                <pre class="p2-preview" id="p2MacroPreview"></pre>
+                <div class="p2-buttons">
+                  <button type="button" class="btn btn-primary p2-needs-device" id="p2WriteMacros">写入宏 / 改键（实验）</button>
+                </div>
+                <p class="p2-warning">宏 / 改键写入会替换键盘侧自定义动作。写入前请确保已保存工作；首次试用建议只写一个简单重映射。当前未对物理按键触发结果做自动化验证。</p>
+                <p class="p2-reset-note">官方“重置键盘数据”在键盘侧发送的正是 21 个报告的空动作配置（<code>FUN_0040d230 → 队列 code 6 → FUN_00411e30</code>）；网页的“清空列表 + 写入”与之等价。官方“恢复出厂设置”走另一条 <code>WriteFile</code> 输出路径（<code>0x421040</code>），本页未加入该入口。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================= 配置与备份 ======================= -->
+        <section class="app-view" id="view-config" data-view-panel="config" aria-label="配置与备份" hidden>
+          <div class="config-grid">
+            <article class="card config-card backup-card">
+              <span class="section-kicker">LOCAL BACKUP</span>
+              <h2>本地配置备份</h2>
+              <p>导出当前浏览器中的三套灯效方案、宏动作和草稿步骤。导入会先完整校验再一次性恢复本机配置，不向键盘发送任何报告。</p>
+              <div class="p2-backup-row">
+                <button type="button" class="btn btn-primary" id="p2ExportBackup">导出 JSON 备份</button>
+                <button type="button" class="btn btn-secondary" id="p2ImportBackup">导入 JSON 备份</button>
+                <input type="file" id="p2ImportFile" accept="application/json,.json" hidden>
+              </div>
+              <p class="p2-backup-status" id="p2BackupStatus" role="status" aria-live="polite">备份包含三套灯效与动作列表；只读写本机文件，不写入键盘。</p>
+            </article>
+
+            <article class="card config-card">
+              <span class="section-kicker">DEVICE</span>
+              <h2>设备与传输</h2>
+              <dl class="config-facts">
+                <div><dt>设备</dt><dd>狼途 LT104（USB Gaming Keyboard）</dd></div>
+                <div><dt>标识</dt><dd>VID 1A2C · PID 8280</dd></div>
+                <div><dt>灯控集合</dt><dd>Usage Page 0xFF01 · Usage 1</dd></div>
+                <div><dt>WebHID</dt><dd>Report ID 7 · 7 字节 Feature 载荷</dd></div>
+              </dl>
+            </article>
+
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>本项目由 <a href="https://www.yfyw.top" target="_blank" rel="noopener noreferrer">亿方运维</a> 制作，欢迎关注 B 站 <a href="https://space.bilibili.com/413043448" target="_blank" rel="noopener noreferrer">小杨聊科技</a></p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript">此驱动需要启用 JavaScript 才能运行。</div></noscript>
+
+  <script src="layout.js?v=20270101-4"></script>
+  <script src="protocol.js?v=20270101-4"></script>
+  <script src="phase2-protocol.js?v=20270101-4"></script>
+  <script src="app.js?v=20270101-4"></script>
+  <script src="phase2.js?v=20270101-4"></script>
+  <script src="shell.js?v=20270101-4"></script>
+  <script>
+    window.addEventListener("load", function () {
+      var ready = window.lt104App && document.querySelectorAll(".mode-btn").length > 0 && document.querySelectorAll(".key").length > 0;
+      if (!ready) {
+        var banner = document.getElementById("bootError");
+        if (banner) banner.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

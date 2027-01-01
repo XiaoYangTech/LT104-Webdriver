@@ -1,0 +1,79 @@
+
+void __thiscall FUN_00405970(void *this,void *param_1,int param_2,int param_3)
+
+{
+  LPCRITICAL_SECTION lpCriticalSection;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  int local_30;
+  undefined8 local_2c;
+  undefined4 local_24;
+  undefined8 local_20;
+  undefined4 local_18;
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  puStack_c = &LAB_005304e0;
+  local_10 = ExceptionList;
+  local_14 = DAT_0055d00c ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  lpCriticalSection = (LPCRITICAL_SECTION)((int)this + 8);
+  local_8 = 0;
+  if (lpCriticalSection != (LPCRITICAL_SECTION)0x0) {
+    EnterCriticalSection(lpCriticalSection);
+  }
+  local_8._0_1_ = 1;
+  local_18 = 0;
+  local_20 = 0;
+  FUN_00445800((undefined4 *)&local_20);
+  local_8._0_1_ = 2;
+  local_24 = 0;
+  local_2c = 0;
+  FUN_004457b0(&local_2c,(int)this);
+  local_8 = CONCAT31(local_8._1_3_,3);
+  FUN_004459b0((int)&local_2c);
+  uVar5 = 0;
+  iVar1 = param_2 - (int)param_1 >> 0x1f;
+  iVar4 = (param_2 - (int)param_1) / 0x14 + iVar1;
+  if (iVar4 != iVar1) {
+    local_30 = 0;
+    if (iVar4 == iVar1) {
+                    /* WARNING: Subroutine does not return */
+      std::_Xout_of_range("invalid vector<T> subscript");
+    }
+    do {
+      iVar4 = *(int *)((int)param_1 + local_30 + 4);
+      iVar2 = *(int *)((int)param_1 + local_30 + 8);
+      iVar3 = *(int *)((int)param_1 + local_30 + 0xc);
+      iVar1 = *(int *)(local_30 + 0x10 + (int)param_1);
+      FUN_00445c60(this,(int)&local_20,
+                   "INSERT INTO t_key_light_data(profile, light_id, key_code, key_rgb) VALUES (?, ?, ?, ?);"
+                   ,(char *)0xffffffff);
+      FUN_00445a00(&local_20,1,iVar4);
+      FUN_00445a00(&local_20,2,iVar2);
+      FUN_00445a00(&local_20,3,iVar3);
+      FUN_00445a00(&local_20,4,iVar1);
+      FUN_00445b50((int)&local_20);
+      uVar5 = uVar5 + 1;
+      local_30 = local_30 + 0x14;
+    } while (uVar5 < (uint)((param_2 - (int)param_1) / 0x14));
+  }
+  FUN_00445a90((int)&local_2c);
+  FUN_00445820((undefined4 *)&local_2c);
+  FUN_004458a0((undefined4 *)&local_20);
+  if (lpCriticalSection != (LPCRITICAL_SECTION)0x0) {
+    LeaveCriticalSection(lpCriticalSection);
+  }
+  if (param_1 != (void *)0x0) {
+    FUN_00405e20(param_1,(param_3 - (int)param_1) / 0x14);
+  }
+  ExceptionList = local_10;
+  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return;
+}
+

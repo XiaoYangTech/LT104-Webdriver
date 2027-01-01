@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "errors": [],
+  "overflow": 0,
+  "design": "left navigation drawer + Material Design 2 workspace; landing hero removed; per-key painting removed",
+  "audio": {
+    "framesObserved": 6,
+    "levelForPeak0_5_gain1": 64,
+    "modePacket": "07 ff ff 14 03 02 00 00",
+    "musicBrightness": 4,
+    "musicSpeed": 3,
+    "source": "system via getDisplayMedia",
+    "displayCalls": 1,
+    "videoTrackStopped": 1,
+    "noAudioRejected": true
+  },
+  "macros": {
+    "reports": 21,
+    "savedActions": 3,
+    "start": "07 01 23 45 67 00 00 00",
+    "data": "07 88 00 00 29 03 04 03",
+    "commit": "07 ab cd ef 00 00 00 00",
+    "sync": "07 76 54 32 10 00 00 00",
+    "pair": "07 99 14 00 00 00 00 00",
+    "end": "07 fe dc ba 00 00 00 00"
+  },
+  "backup": {
+    "exportedActions": 3,
+    "restoredActions": 3,
+    "lightProfiles": 3,
+    "legacyCustomOmitted": true,
+    "invalidRejectedAtomically": true,
+    "hidReportsDuringImport": 0
+  },
+  "note": "UI test uses deterministic WebHID and AudioContext fixtures; it does not claim physical keyboard behavior."
+}

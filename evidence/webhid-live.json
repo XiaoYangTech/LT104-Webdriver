@@ -1,0 +1,187 @@
+{
+  "startedAt": "2026-12-25T11:25:36.367Z",
+  "stages": [
+    {
+      "name": "page_ready",
+      "t": "2026-12-25T11:25:38.542Z",
+      "title": "LT104 光效工作台 · 狼途网页驱动",
+      "webhid": true
+    },
+    {
+      "name": "chooser_requested",
+      "t": "2026-12-25T11:25:38.827Z",
+      "hint": "Select the 1A2C:8280 LT104 entry in the Edge chooser"
+    },
+    {
+      "name": "connection_result",
+      "t": "2026-12-25T11:25:41.055Z",
+      "connected": true,
+      "badge": "LT104 已连接",
+      "device": {
+        "productName": "USB Gaming Keyboard ",
+        "vendorId": 6700,
+        "productId": 33408,
+        "opened": true,
+        "collections": [
+          {
+            "usagePage": 12,
+            "usage": 1,
+            "inputReports": [
+              {
+                "reportId": 1,
+                "items": 1
+              }
+            ],
+            "outputReports": [],
+            "featureReports": []
+          },
+          {
+            "usagePage": 65281,
+            "usage": 1,
+            "inputReports": [],
+            "outputReports": [
+              {
+                "reportId": 7,
+                "items": 1
+              }
+            ],
+            "featureReports": [
+              {
+                "reportId": 7,
+                "items": 1
+              }
+            ]
+          },
+          {
+            "usagePage": 65280,
+            "usage": 1,
+            "inputReports": [
+              {
+                "reportId": 3,
+                "items": 1
+              }
+            ],
+            "outputReports": [],
+            "featureReports": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "state_preserving_send",
+      "t": "2026-12-25T11:25:42.071Z",
+      "ok": true,
+      "connected": true,
+      "lastSend": {
+        "bytes": 64,
+        "modeName": "随波逐流"
+      },
+      "badge": "已同步",
+      "fact": "19:25:42 · RID7+7B · 成功",
+      "toast": "✓已写入：随波逐流亮度 06 · 速度 04 · Report ID 7 已接受 7 字节载荷。"
+    },
+    {
+      "name": "alternate_send",
+      "t": "2026-12-25T11:25:43.650Z",
+      "ok": true,
+      "mode": 9,
+      "brightness": 4,
+      "speed": 3,
+      "fact": "19:25:43 · RID7+7B · 成功",
+      "toast": "✓已写入：点彩夺目亮度 04 · 速度 03 · Report ID 7 已接受 7 字节载荷。"
+    },
+    {
+      "name": "restore_default_send",
+      "t": "2026-12-25T11:25:44.121Z",
+      "ok": true,
+      "fact": "19:25:44 · RID7+7B · 成功"
+    }
+  ],
+  "deviceAfterChooser": {
+    "connected": true,
+    "device": {
+      "productName": "USB Gaming Keyboard ",
+      "vendorId": 6700,
+      "productId": 33408,
+      "opened": true,
+      "collections": [
+        {
+          "usagePage": 12,
+          "usage": 1,
+          "inputReports": [
+            {
+              "reportId": 1,
+              "items": 1
+            }
+          ],
+          "outputReports": [],
+          "featureReports": []
+        },
+        {
+          "usagePage": 65281,
+          "usage": 1,
+          "inputReports": [],
+          "outputReports": [
+            {
+              "reportId": 7,
+              "items": 1
+            }
+          ],
+          "featureReports": [
+            {
+              "reportId": 7,
+              "items": 1
+            }
+          ]
+        },
+        {
+          "usagePage": 65280,
+          "usage": 1,
+          "inputReports": [
+            {
+              "reportId": 3,
+              "items": 1
+            }
+          ],
+          "outputReports": [],
+          "featureReports": []
+        }
+      ]
+    },
+    "badge": "LT104 已连接",
+    "uiDiagnostics": {
+      "activeTag": "BUTTON",
+      "activeId": "connectBtn",
+      "activeClass": "btn btn-connect",
+      "htmlClass": "",
+      "scrollY": 0,
+      "skipTop": "-60px",
+      "skipPosition": "fixed",
+      "skipRectTop": -60
+    }
+  },
+  "statePreservingSend": {
+    "ok": true,
+    "connected": true,
+    "lastSend": {
+      "bytes": 64,
+      "modeName": "随波逐流"
+    },
+    "badge": "已同步",
+    "fact": "19:25:42 · RID7+7B · 成功",
+    "toast": "✓已写入：随波逐流亮度 06 · 速度 04 · Report ID 7 已接受 7 字节载荷。"
+  },
+  "alternateSend": {
+    "ok": true,
+    "mode": 9,
+    "brightness": 4,
+    "speed": 3,
+    "fact": "19:25:43 · RID7+7B · 成功",
+    "toast": "✓已写入：点彩夺目亮度 04 · 速度 03 · Report ID 7 已接受 7 字节载荷。"
+  },
+  "restoreSend": {
+    "ok": true,
+    "fact": "19:25:44 · RID7+7B · 成功"
+  },
+  "finishedAt": "2026-12-25T11:25:44.121Z"
+}

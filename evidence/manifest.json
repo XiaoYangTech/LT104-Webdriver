@@ -1,0 +1,235 @@
+{
+  "target": {
+    "product": "狼途 LT104",
+    "software": "LT104 Beta 1.0.3.1",
+    "vendor_id": "1A2C",
+    "product_id": "8280",
+    "device_version": "0111",
+    "hmi_control_collection": {
+      "path_fragment": "MI_01&Col07",
+      "usage_page": "0xFF01",
+      "usage": 1,
+      "webhid_report_id": 7,
+      "webhid_feature_payload_bytes": 7,
+      "native_feature_buffer_bytes": 64
+    }
+  },
+  "installed_files": {
+    "D:\\Software\\LT104\\DeviceDriver.exe": {
+      "bytes": 1518968,
+      "sha256": "82a560fba3c75ed3810776b05b1ed87c6ba7e93bf6efacf5550ed67bb2f176ab",
+      "signature": "Valid; SHENZHEN SHINETEK TECHNOLOGY CO.,LTD"
+    },
+    "D:\\Software\\LT104\\XYUI.dll": {
+      "bytes": 973824,
+      "sha256": "5207866ca88cf1c0b6358db801e0640b398100f68f7592b92c04ca82d8a21db1",
+      "signature": "NotSigned"
+    },
+    "D:\\Software\\LT104\\driver\\x64\\vhidflt.sys": {
+      "bytes": 123944,
+      "sha256": "3011efa77b37181a29d9c5887d6582478699de4184fa3245ec7eca2102853528",
+      "signature": "Valid; Microsoft Windows Hardware Compatibility Publisher"
+    },
+    "D:\\Software\\LT104\\layouts\\KB-K102.xml": {
+      "bytes": 15261,
+      "sha256": "f86f0356fc126dfba9136ae4fa09b7f39c6c94dedcfcf0365ba5b8525bb6e671"
+    },
+    "D:\\Software\\LT104\\db\\lightlayer_v1.data": {
+      "bytes": 16384,
+      "sha256": "be5ba2291c093e78698bef17d0754d1547184859779ceafc07ac2d784c481e1f"
+    }
+  },
+  "rea": {
+    "provider": "Ghidra 12.1.4 via REA",
+    "image_base": "0x400000",
+    "procedure_count": 5405,
+    "defined_string_count": 3011,
+    "key_functions": {
+      "0x436ea0": "HID interface enumeration / VID PID caps",
+      "0x4362d0": "Device list filtering and IO object construction",
+      "0x4372d0": "CreateFile + HidD_GetPreparsedData + HidP_GetCaps",
+      "0x435fd0": "64-byte native Feature send wrapper",
+      "0x437550": "Calls HidD_SetFeature(handle, buffer, 0x40)",
+      "0x41a500": "Lighting packet builder (old firmware branch verified)",
+      "0x41b1f0": "Parallel lighting update builder",
+      "0x41a690": "Audio callback: abs(s16)>>8 then amplitude builder",
+      "0x41a6e0": "Realtime audio amplitude frame (0x89 mode level)",
+      "0x41ca90": "Macro/keymap action stream: 0x88 escape + 16 reports",
+      "0x41c590": "Encode macro record pairs via VK->HID and delay quantizer",
+      "0x41c710": "Built-in shortcut slot templates 1..15",
+      "0x41cf90": "7-bit delay quantizer with press/release flag",
+      "0x411e30": "Config sync: 0x76, 0x99 pair block, 0xFE end",
+      "0x40d230": "Reset Keyboard handler: deletes t_key_macro_data for profile, queues code 6 -> FUN_00411e30",
+      "0x40d470": "Restore Factory Settings handler: resets host state, queues code 10 -> FUN_00421040",
+      "0x420dc0": "UI operation queue dispatcher: code 6 calls FUN_00411e30; code 10 calls FUN_00421040",
+      "0x421040": "Factory reset packet builder: old branch 07 F0 AA 00 Feature; new branch BB AA 99 88 AA... then BB AA 99 88 via WriteFile",
+      "0x4360a0": "Output report write helper using WriteFile and GetOverlappedResult"
+    }
+  },
+  "confirmed_lighting_command": {
+    "native_prefix_hex": "07 ff ff 04 05 03 00 00",
+    "native_buffer_length": 64,
+    "webhid_call": "sendFeatureReport(7, Uint8Array[ff,ff,mode-1,brightness-1,((colorIndex<<4)|speed)-1,colorSelector,direction])",
+    "default": {
+      "mode": 5,
+      "mode_name": "随波逐流",
+      "brightness": 6,
+      "speed": 4
+    },
+    "mode_ids": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "tests": {
+    "protocol": "20/20 passed (8 phase-one + 12 phase-two; node --test tests/protocol.test.js tests/phase2-protocol.test.js)",
+    "ui_smoke": {
+      "ok": true,
+      "errors": [],
+      "webhid_supported": true,
+      "desktop_overflow_px": 0,
+      "mobile_overflow_px": 0,
+      "keys_rendered": 104,
+      "modes_rendered": 19,
+      "mode_21_in_light_list": false,
+      "brand": "狼途104网页驱动",
+      "footer_links": {
+        "operator": "https://www.yfyw.top",
+        "bilibili": "https://space.bilibili.com/413043448"
+      },
+      "local_profiles": 3,
+      "navigation_items": 4,
+      "primary_color": "#2196F3",
+      "design": "left navigation drawer + Material Design 2 workspace; landing hero removed",
+      "nav_items": [
+        "灯光模式",
+        "音乐律动",
+        "宏与改键",
+        "配置与备份"
+      ],
+      "per_key_feature_removed": true,
+      "brand_mark": "Material Icons keyboard glyph",
+      "license": "MIT"
+    },
+    "webhid_live": {
+      "finished_at_utc": "2026-12-25T11:25:44.121Z",
+      "browser": "Microsoft Edge 159 (Chromium), Windows 11, dedicated Playwright profile",
+      "state_preserving_write_ok": true,
+      "alternate_mode_9_brightness_4_speed_3_ok": true,
+      "restore_default_mode_5_brightness_6_speed_4_ok": true,
+      "limit": "Transport/API success only; no visual or firmware read-back was captured."
+    },
+    "phase2_ui_fixture": {
+      "ok": true,
+      "errors": [],
+      "design": "left navigation drawer + Material Design 2 workspace; landing hero removed",
+      "primary_color": "#2196F3",
+      "audio_frames_observed": 6,
+      "audio_level_for_peak_0_5_gain_1": 64,
+      "audio_capture_fixture": {
+        "source": "system via getDisplayMedia",
+        "display_calls": 1,
+        "video_track_stopped": 1,
+        "no_audio_rejected": true,
+        "music_brightness": 4,
+        "music_speed": 3,
+        "mode_packet": "07 ff ff 14 03 02 00 00"
+      },
+      "macro_remap_reports": 21,
+      "saved_actions": 3,
+      "backup": {
+        "exportedActions": 3,
+        "restoredActions": 3,
+        "lightProfiles": 3,
+        "legacyCustomOmitted": true,
+        "invalidRejectedAtomically": true,
+        "hidReportsDuringImport": 0
+      },
+      "mobile_overflow_px": 0,
+      "limit": "Deterministic WebHID, Web Audio and getDisplayMedia fixtures; real OS system-audio sharing requires a visible browser permission picker and physical keyboard visual/trigger acceptance was not performed.",
+      "sidebar_items": 4,
+      "sidebar_tabs": [
+        "light",
+        "audio",
+        "macros",
+        "config"
+      ],
+      "per_key_feature_removed": true,
+      "brand_mark": "Material Icons keyboard glyph"
+    },
+    "phase2_native_hid_probe": {
+      "ok": true,
+      "accepted": 20,
+      "total": 20,
+      "coverage": [
+        "mode21 lighting",
+        "audio mode1 levels 0/16/96/128/200/255",
+        "audio mode2 same levels",
+        "restore default mode5",
+        "custom edit start (historical probe only; per-key feature removed from web)",
+        "custom key off 0x29/0x14 (historical probe only; per-key feature removed from web)",
+        "custom edit stop (historical probe only; per-key feature removed from web)"
+      ],
+      "limit": "HidD_SetFeature accepted calls only; no camera/visual observation."
+    }
+  },
+  "phase2_status": {
+    "implemented_in_web": [
+      "real Web Audio analyser driving amplitude frames",
+      "system audio capture through getDisplayMedia (shared screen/tab audio, video track stopped, audio-only analyser), with microphone and local file fallbacks",
+      "dedicated music view merged with mode 21 brightness 1..6 and speed 1..5 controls; light list exposes the other 19 modes",
+      "macro slots with press/release events and quantized delays",
+      "15 built-in shortcut slots (exact vendor templates)",
+      "single-key remap via 0x99 K/V pair block",
+      "21-report config sequence with empty-config clear",
+      "strict atomic JSON backup import with no HID traffic",
+      "local JSON backup/export of three light profiles, actions and draft steps"
+    ],
+    "not_hardware_validated": [
+      "physical LED audio synchronization perception",
+      "real OS system-audio loopback through a visible browser share picker (covered by deterministic getDisplayMedia fixture only)",
+      "macro/remap writes were intentionally not sent to the physical keyboard (no backup/readback); trigger results unverified",
+      "Restore Factory Settings (0x421040) was not sent; new-firmware branch uses a separate WriteFile output path"
+    ],
+    "not_implemented": [
+      "modifier combo bits for macro_type 2 (not present in outbound firmware stream)",
+      "host-side open program/website/send text actions",
+      "mouse button/wheel macro recording",
+      "Restore Factory Settings button (code 10 -> FUN_00421040) — destructive, alternative WriteFile transport, no hardware readback"
+    ],
+    "phase3_static_findings": {
+      "reset_keyboard": "FUN_0040d230 deletes local t_key_macro_data and queues code 6; FUN_00420dc0 calls FUN_00411e30 (21-report empty action config) — equivalent to web clear list + write empty config on the keyboard side",
+      "restore_factory": "FUN_0040d470 queues code 10; FUN_00421040 chooses 07 F0 AA 00 via Feature when [kb+0x4a4] < 200, otherwise BB AA 99 88 AA AA AA AA AA AA then BB AA 99 88 via FUN_004360a0/WriteFile with Sleep(1600) between",
+      "evidence": "evidence/rea-reset-findings.md"
+    },
+    "last_cleanup": {
+      "per_key_painting": "removed because LT104 firmware does not expose hidden mode 2; UI, protocol builders, tests, screenshot and custom backup field deleted",
+      "brand_mark": "Material Icons keyboard glyph",
+      "footer": "本项目由亿方运维制作，欢迎关注 B 站小杨聊科技",
+      "license": "MIT"
+    }
+  },
+  "not_implemented_as_writes": [
+    "hardware profile slot switching",
+    "firmware update",
+    "factory reset (0x421040)"
+  ]
+}

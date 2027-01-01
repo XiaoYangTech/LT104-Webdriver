@@ -1,0 +1,17 @@
+# Third-party tools, browser profiles, temporary downloads
+vendor/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local full disassembly / dynamic traces (large, machine-specific)
+evidence/lt104-disasm*.txt
+evidence/disasm-*.txt
+evidence/frida-*.jsonl
+evidence/phase2-official-*.jsonl
+evidence/phase2-capture*.log
+evidence/rea-tool-names.txt
+
+# Unused OCR helper
+tools/ocr_screen.ps1

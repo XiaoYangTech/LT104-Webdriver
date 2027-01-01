@@ -1,0 +1,45 @@
+
+void __thiscall FUN_004065f0(void *this,int param_1,undefined4 *param_2)
+
+{
+  LPCRITICAL_SECTION lpCriticalSection;
+  uint uVar1;
+  undefined4 uVar2;
+  undefined8 local_20;
+  undefined4 local_18;
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_0052ff30;
+  local_10 = ExceptionList;
+  local_14 = DAT_0055d00c ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  lpCriticalSection = (LPCRITICAL_SECTION)((int)this + 8);
+  if (lpCriticalSection != (LPCRITICAL_SECTION)0x0) {
+    EnterCriticalSection(lpCriticalSection);
+  }
+  local_8 = 0;
+  local_18 = 0;
+  local_20 = 0;
+  FUN_00445800((undefined4 *)&local_20);
+  local_8 = CONCAT31(local_8._1_3_,1);
+  FUN_00445c60(this,(int)&local_20,"SELECT play_times FROM t_macro_data WHERE macro_id = ?",
+               (char *)0xffffffff);
+  FUN_00445a00(&local_20,1,param_1);
+  uVar1 = FUN_00445b50((int)&local_20);
+  if (uVar1 == 100) {
+    uVar2 = FUN_00445ae0(&local_20,0);
+    *param_2 = uVar2;
+  }
+  FUN_004458a0((undefined4 *)&local_20);
+  if (lpCriticalSection != (LPCRITICAL_SECTION)0x0) {
+    LeaveCriticalSection(lpCriticalSection);
+  }
+  ExceptionList = local_10;
+  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return;
+}
+

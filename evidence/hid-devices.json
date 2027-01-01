@@ -1,0 +1,398 @@
+[
+  {
+    "path": "\\\\?\\hid#hid_device_system_vhf&col01#2&db90e96&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "5E2A",
+    "pid": "71B4",
+    "version": "0002",
+    "manufacturer": "Microsoft",
+    "product": "HID VHF Driver",
+    "serial": "1.0",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 9,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#hid_device_system_vhf&col03#2&db90e96&0&0002#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "5E2A",
+    "pid": "71B4",
+    "version": "0002",
+    "manufacturer": "Microsoft",
+    "product": "HID VHF Driver",
+    "serial": "1.0",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 2,
+      "UsagePage": 1,
+      "InputReportByteLength": 6,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_2717&pid_5023&mi_01&col04#7&147555ae&0&0003#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "2717",
+    "pid": "5023",
+    "version": "0200",
+    "manufacturer": "",
+    "product": "MI Wireless Receiver",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 128,
+      "UsagePage": 1,
+      "InputReportByteLength": 2,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_00#7&323afbbd&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 9,
+      "OutputReportByteLength": 2,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vhidev&col03#1&4784345&0&0002#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "DEED",
+    "pid": "FEED",
+    "version": "0101",
+    "manufacturer": "UMDF Virtual vhidev device Manufacturer string",
+    "product": "UMDF Virtual vhidev device Product string",
+    "serial": "UMDF Virtual vhidev device Serial Number string",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 12,
+      "InputReportByteLength": 3,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_2717&pid_5023&mi_01&col05#7&147555ae&0&0004#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "2717",
+    "pid": "5023",
+    "version": "0200",
+    "manufacturer": "",
+    "product": "MI Wireless Receiver",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 136,
+      "UsagePage": 65468,
+      "InputReportByteLength": 2,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vhidev&col04#1&4784345&0&0003#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "DEED",
+    "pid": "FEED",
+    "version": "0101",
+    "manufacturer": "UMDF Virtual vhidev device Manufacturer string",
+    "product": "UMDF Virtual vhidev device Product string",
+    "serial": "UMDF Virtual vhidev device Serial Number string",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 128,
+      "UsagePage": 1,
+      "InputReportByteLength": 3,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col04#7&e63bdfb&0&0003#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 8,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col01#7&e63bdfb&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 12,
+      "InputReportByteLength": 3,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vhidev&col05#1&4784345&0&0004#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "DEED",
+    "pid": "FEED",
+    "version": "0101",
+    "manufacturer": "UMDF Virtual vhidev device Manufacturer string",
+    "product": "UMDF Virtual vhidev device Product string",
+    "serial": "UMDF Virtual vhidev device Serial Number string",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 65280,
+      "InputReportByteLength": 64,
+      "OutputReportByteLength": 64,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col07#7&e63bdfb&0&0006#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 65281,
+      "InputReportByteLength": 0,
+      "OutputReportByteLength": 8,
+      "FeatureReportByteLength": 8
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_2717&pid_5023&mi_00#7&384c9370&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "2717",
+    "pid": "5023",
+    "version": "0200",
+    "manufacturer": "",
+    "product": "MI Wireless Receiver",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 9,
+      "OutputReportByteLength": 2,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col05#7&e63bdfb&0&0004#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 8,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col02#7&e63bdfb&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 128,
+      "UsagePage": 1,
+      "InputReportByteLength": 2,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col03#7&e63bdfb&0&0002#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 65280,
+      "InputReportByteLength": 2,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vhidev&col01#1&4784345&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "DEED",
+    "pid": "FEED",
+    "version": "0101",
+    "manufacturer": "UMDF Virtual vhidev device Manufacturer string",
+    "product": "UMDF Virtual vhidev device Product string",
+    "serial": "UMDF Virtual vhidev device Serial Number string",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 34,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#hid_device_system_vhf&col02#2&db90e96&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "5E2A",
+    "pid": "71B4",
+    "version": "0002",
+    "manufacturer": "Microsoft",
+    "product": "HID VHF Driver",
+    "serial": "1.0",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 2,
+      "UsagePage": 1,
+      "InputReportByteLength": 8,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_1a2c&pid_8280&mi_01&col06#7&e63bdfb&0&0005#{4d1e55b2-f16f-11cf-88cb-001111000030}\\kbd",
+    "open": true,
+    "vid": "1A2C",
+    "pid": "8280",
+    "version": "0111",
+    "manufacturer": "SEMICO  ",
+    "product": "USB Gaming Keyboard ",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 6,
+      "UsagePage": 1,
+      "InputReportByteLength": 8,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vhidev&col02#1&4784345&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "DEED",
+    "pid": "FEED",
+    "version": "0101",
+    "manufacturer": "UMDF Virtual vhidev device Manufacturer string",
+    "product": "UMDF Virtual vhidev device Product string",
+    "serial": "UMDF Virtual vhidev device Serial Number string",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 2,
+      "UsagePage": 1,
+      "InputReportByteLength": 5,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_2717&pid_5023&mi_01&col01#7&147555ae&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "2717",
+    "pid": "5023",
+    "version": "0200",
+    "manufacturer": "",
+    "product": "MI Wireless Receiver",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 65461,
+      "InputReportByteLength": 8,
+      "OutputReportByteLength": 8,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_2717&pid_5023&mi_01&col02#7&147555ae&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "2717",
+    "pid": "5023",
+    "version": "0200",
+    "manufacturer": "",
+    "product": "MI Wireless Receiver",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 2,
+      "UsagePage": 1,
+      "InputReportByteLength": 7,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  },
+  {
+    "path": "\\\\?\\hid#vid_2717&pid_5023&mi_01&col03#7&147555ae&0&0002#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+    "open": true,
+    "vid": "2717",
+    "pid": "5023",
+    "version": "0200",
+    "manufacturer": "",
+    "product": "MI Wireless Receiver",
+    "serial": "",
+    "caps_status": "0x110000",
+    "caps": {
+      "Usage": 1,
+      "UsagePage": 12,
+      "InputReportByteLength": 3,
+      "OutputReportByteLength": 0,
+      "FeatureReportByteLength": 0
+    }
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "label": "baseline_restore",
+    "prefix": "07 ff ff 04 05 03 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_mode21_brightness6_speed4",
+    "prefix": "07 ff ff 14 05 03 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode1_level0",
+    "prefix": "07 23 45 67 89 01 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode1_level16",
+    "prefix": "07 23 45 67 89 01 10 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode1_level96",
+    "prefix": "07 23 45 67 89 01 60 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode1_level128",
+    "prefix": "07 23 45 67 89 01 80 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode1_level200",
+    "prefix": "07 23 45 67 89 01 c8 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode1_level255",
+    "prefix": "07 23 45 67 89 01 ff 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode2_level0",
+    "prefix": "07 23 45 67 89 02 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode2_level16",
+    "prefix": "07 23 45 67 89 02 10 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode2_level96",
+    "prefix": "07 23 45 67 89 02 60 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode2_level128",
+    "prefix": "07 23 45 67 89 02 80 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode2_level200",
+    "prefix": "07 23 45 67 89 02 c8 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "audio_frame_mode2_level255",
+    "prefix": "07 23 45 67 89 02 ff 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "restore_mode5",
+    "prefix": "07 ff ff 04 05 03 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "custom_start_slot0",
+    "prefix": "07 12 34 56 78 00 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "custom_key_off_esc",
+    "prefix": "07 12 34 56 78 29 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "custom_key_off_q",
+    "prefix": "07 12 34 56 78 14 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "custom_stop_slot0",
+    "prefix": "07 12 34 56 78 fe 00 00",
+    "ok": true,
+    "winerror": 0
+  },
+  {
+    "label": "final_restore_mode5",
+    "prefix": "07 ff ff 04 05 03 00 00",
+    "ok": true,
+    "winerror": 0
+  }
+]

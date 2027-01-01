@@ -1,0 +1,232 @@
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __fastcall FUN_00411e30(int param_1)
+
+{
+  void *pvVar1;
+  undefined *puVar2;
+  int iVar3;
+  undefined4 extraout_ECX;
+  uint uVar4;
+  undefined4 extraout_ECX_00;
+  undefined4 extraout_ECX_01;
+  undefined4 extraout_ECX_02;
+  undefined4 extraout_ECX_03;
+  undefined4 extraout_ECX_04;
+  undefined4 extraout_ECX_05;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  uint uVar7;
+  bool bVar8;
+  bool bVar9;
+  int iVar10;
+  int *piVar11;
+  undefined8 local_a8;
+  int local_a0;
+  undefined1 local_9c [4];
+  undefined2 local_98;
+  undefined4 local_96;
+  undefined2 local_92;
+  undefined4 local_90;
+  undefined2 local_8c;
+  undefined4 local_8a;
+  undefined2 local_86;
+  undefined4 local_84;
+  undefined2 local_80;
+  undefined4 local_7e;
+  undefined2 local_7a;
+  undefined4 local_78;
+  undefined2 local_74;
+  undefined4 local_72;
+  undefined2 local_6e;
+  undefined2 local_58;
+  undefined2 uStack_56;
+  undefined1 local_54;
+  undefined1 uStack_53;
+  undefined2 local_52;
+  undefined2 local_50;
+  undefined4 local_4e;
+  undefined2 local_4a;
+  undefined2 local_48;
+  undefined4 local_46;
+  undefined2 local_42;
+  undefined2 local_40;
+  undefined4 local_3e;
+  undefined2 local_3a;
+  undefined2 local_38;
+  undefined4 local_36;
+  undefined2 local_32;
+  undefined2 local_30;
+  undefined4 local_2e;
+  undefined2 local_2a;
+  undefined2 local_28;
+  undefined4 local_26;
+  undefined2 local_22;
+  undefined2 local_20;
+  undefined4 local_1e;
+  undefined2 local_1a;
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  int local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_005316e3;
+  local_10 = ExceptionList;
+  local_14 = DAT_0055d00c ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  FUN_0041ca90(param_1);
+  Sleep(0x32);
+  memset((void *)((int)&local_58 + 1),0,0x40);
+  local_58 = 0x7607;
+  uStack_56 = 0x3254;
+  puVar6 = (undefined4 *)&local_58;
+  local_54 = 0x10;
+  uVar4 = *(uint *)(param_1 + 0x490);
+  uVar5 = extraout_ECX;
+  puVar2 = FUN_0040dbe0();
+  FUN_00435fd0(puVar2,puVar6,uVar5,uVar4);
+  memset(local_9c,0,0x41);
+  local_a8 = 0;
+  local_a0 = 0;
+  piVar11 = (int *)&local_a8;
+  local_8 = 0;
+  iVar3 = *(int *)(param_1 + 0x4e8);
+  iVar10 = *(int *)(param_1 + 0x4e4);
+  puVar2 = FUN_0040a6d0();
+  FUN_00404820(puVar2,iVar10,iVar3,piVar11);
+  uVar4 = 0;
+  uVar7 = local_a8._4_4_ - (int)(void *)local_a8 >> 2;
+  if (0 < (int)uVar7) {
+    puVar6 = &local_90;
+    bVar8 = false;
+    bVar9 = uVar7 == 0;
+    do {
+      if (bVar8 || bVar9) goto LAB_004121dd;
+      iVar3 = *(int *)((int)(void *)local_a8 + uVar4 * 4);
+      if ((((iVar3 != 0) && (iVar10 = *(int *)(iVar3 + 0x18), iVar10 != 0)) && (iVar10 != 3)) &&
+         (iVar10 != 7)) {
+        *(undefined1 *)(puVar6 + -3) = *(undefined1 *)(iVar3 + 0xc);
+        *(undefined1 *)puVar6 = *(undefined1 *)(iVar3 + 0x1c);
+        puVar6 = (undefined4 *)((int)puVar6 + 1);
+      }
+      uVar4 = uVar4 + 1;
+      bVar8 = uVar7 < uVar4;
+      bVar9 = uVar7 == uVar4;
+    } while (!bVar9 && (int)uVar4 <= (int)uVar7);
+  }
+  uVar4 = 0;
+  iVar3 = (int)(void *)local_a8;
+  if (uVar7 != 0) {
+    if (uVar7 == 0) {
+LAB_004121dd:
+                    /* WARNING: Subroutine does not return */
+      std::_Xout_of_range("invalid vector<T> subscript");
+    }
+    do {
+      pvVar1 = *(void **)(iVar3 + uVar4 * 4);
+      if (pvVar1 != (void *)0x0) {
+        puVar6 = (undefined4 *)(*(int *)((int)pvVar1 + 0x28) + -0x10);
+        LOCK();
+        piVar11 = (int *)(*(int *)((int)pvVar1 + 0x28) + -4);
+        iVar3 = *piVar11;
+        *piVar11 = *piVar11 + -1;
+        UNLOCK();
+        if (iVar3 + -1 < 1) {
+          (**(code **)(*(int *)*puVar6 + 4))(puVar6);
+        }
+        puVar6 = (undefined4 *)(*(int *)((int)pvVar1 + 0x14) + -0x10);
+        LOCK();
+        piVar11 = (int *)(*(int *)((int)pvVar1 + 0x14) + -4);
+        iVar3 = *piVar11;
+        *piVar11 = *piVar11 + -1;
+        UNLOCK();
+        if (iVar3 == 1 || iVar3 + -1 < 0) {
+          (**(code **)(*(int *)*puVar6 + 4))(puVar6);
+        }
+        FUN_00445d16(pvVar1);
+        iVar3 = (int)(void *)local_a8;
+      }
+      uVar4 = uVar4 + 1;
+    } while (uVar4 < uVar7);
+  }
+  local_a8 = CONCAT44(iVar3,(void *)local_a8);
+  memset(&local_58,0,0x41);
+  uStack_56 = local_9c._0_2_;
+  local_54 = local_9c[2];
+  uStack_53 = local_9c[3];
+  local_52 = local_98;
+  local_4e = local_96;
+  local_4a = local_92;
+  local_46 = local_90;
+  local_42 = local_8c;
+  local_3e = local_8a;
+  local_3a = local_86;
+  local_36 = local_84;
+  local_32 = local_80;
+  local_2e = local_7e;
+  local_2a = local_7a;
+  local_26 = local_78;
+  local_22 = local_74;
+  local_1e = local_72;
+  local_1a = local_6e;
+  local_58 = 0x9907;
+  local_50 = 0x9907;
+  local_48 = 0x9907;
+  iVar3 = *(int *)ThreadLocalStoragePointer;
+  local_40 = 0x9907;
+  local_38 = 0x9907;
+  local_30 = 0x9907;
+  local_28 = 0x9907;
+  local_20 = 0x9907;
+  uVar5 = extraout_ECX_00;
+  if ((*(int *)(iVar3 + 4) < DAT_0056d6c8) &&
+     (FUN_00445ed0(&DAT_0056d6c8), uVar5 = extraout_ECX_01, DAT_0056d6c8 == -1)) {
+    local_8._0_1_ = 2;
+    _DAT_0056d6a8 = 0;
+    _DAT_0056d6ac = 0;
+    DAT_0056d6b0 = 0;
+    _DAT_0056d6b4 = 0;
+    DAT_0056d6b8 = 0;
+    DAT_0056d6bc = 0;
+    DAT_0056d6c0 = 0;
+    DAT_0056d6c4 = 0;
+    FUN_00435a90();
+    _atexit(thunk_FUN_00435ba0);
+    local_8 = (uint)local_8._1_3_ << 8;
+    FUN_00445e91(&DAT_0056d6c8);
+    uVar5 = extraout_ECX_02;
+  }
+  FUN_00435fd0(&DAT_0056d6a8,(undefined4 *)&local_58,uVar5,*(uint *)(param_1 + 0x490));
+  memset(&local_58,0,0x41);
+  local_58 = 0xfe07;
+  uStack_56 = 0xbadc;
+  local_54 = 0;
+  uVar5 = extraout_ECX_03;
+  if ((*(int *)(iVar3 + 4) < DAT_0056d6c8) &&
+     (FUN_00445ed0(&DAT_0056d6c8), uVar5 = extraout_ECX_04, DAT_0056d6c8 == -1)) {
+    local_8._0_1_ = 3;
+    _DAT_0056d6a8 = 0;
+    _DAT_0056d6ac = 0;
+    DAT_0056d6b0 = 0;
+    _DAT_0056d6b4 = 0;
+    DAT_0056d6b8 = 0;
+    DAT_0056d6bc = 0;
+    DAT_0056d6c0 = 0;
+    DAT_0056d6c4 = 0;
+    FUN_00435a90();
+    _atexit(thunk_FUN_00435ba0);
+    local_8 = (uint)local_8._1_3_ << 8;
+    FUN_00445e91(&DAT_0056d6c8);
+    uVar5 = extraout_ECX_05;
+  }
+  FUN_00435fd0(&DAT_0056d6a8,(undefined4 *)&local_58,uVar5,*(uint *)(param_1 + 0x490));
+  if ((void *)local_a8 != (void *)0x0) {
+    FUN_00403810((void *)local_a8,local_a0 - (int)(void *)local_a8 >> 2);
+  }
+  ExceptionList = local_10;
+  __security_check_cookie(local_14 ^ (uint)&stack0xfffffffc);
+  return;
+}
+

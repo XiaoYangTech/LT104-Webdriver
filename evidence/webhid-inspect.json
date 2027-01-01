@@ -1,0 +1,112 @@
+{
+  "keys": [],
+  "attempts": [
+    {
+      "name": "rid7_full64",
+      "ok": false,
+      "length": 64,
+      "error": "Error: page.evaluate: NotAllowedError: Failed to write the feature report."
+    },
+    {
+      "name": "rid7_payload63",
+      "ok": false,
+      "length": 63,
+      "error": "Error: page.evaluate: NotAllowedError: Failed to write the feature report."
+    },
+    {
+      "name": "rid7_short8",
+      "ok": false,
+      "length": 8,
+      "error": "Error: page.evaluate: NotAllowedError: Failed to write the feature report."
+    },
+    {
+      "name": "rid7_short7",
+      "ok": true,
+      "length": 7
+    }
+  ],
+  "deviceInfo": {
+    "productName": "USB Gaming Keyboard ",
+    "opened": true,
+    "reports": [
+      {
+        "keys": [
+          "items",
+          "reportId"
+        ],
+        "reportId": 7,
+        "items": [
+          {
+            "hasNull": false,
+            "hasPreferredState": true,
+            "isAbsolute": true,
+            "isArray": false,
+            "isBufferedBytes": false,
+            "isConstant": false,
+            "isLinear": true,
+            "isRange": false,
+            "isVolatile": false,
+            "logicalMaximum": 255,
+            "logicalMinimum": 0,
+            "physicalMaximum": 0,
+            "physicalMinimum": 0,
+            "reportCount": 7,
+            "reportSize": 8,
+            "unitExponent": 0,
+            "unitFactorCurrentExponent": 0,
+            "unitFactorLengthExponent": 0,
+            "unitFactorLuminousIntensityExponent": 0,
+            "unitFactorMassExponent": 0,
+            "unitFactorTemperatureExponent": 0,
+            "unitFactorTimeExponent": 0,
+            "unitSystem": "none",
+            "usages": [
+              4278255619
+            ],
+            "wrap": false
+          }
+        ]
+      }
+    ],
+    "outputReports": [
+      {
+        "keys": [
+          "items",
+          "reportId"
+        ],
+        "reportId": 7,
+        "items": [
+          {
+            "hasNull": false,
+            "hasPreferredState": true,
+            "isAbsolute": true,
+            "isArray": false,
+            "isBufferedBytes": false,
+            "isConstant": false,
+            "isLinear": true,
+            "isRange": false,
+            "isVolatile": false,
+            "logicalMaximum": 255,
+            "logicalMinimum": 0,
+            "physicalMaximum": 0,
+            "physicalMinimum": 0,
+            "reportCount": 7,
+            "reportSize": 8,
+            "unitExponent": 0,
+            "unitFactorCurrentExponent": 0,
+            "unitFactorLengthExponent": 0,
+            "unitFactorLuminousIntensityExponent": 0,
+            "unitFactorMassExponent": 0,
+            "unitFactorTemperatureExponent": 0,
+            "unitFactorTimeExponent": 0,
+            "unitSystem": "none",
+            "usages": [
+              4278255620
+            ],
+            "wrap": false
+          }
+        ]
+      }
+    ]
+  }
+}
