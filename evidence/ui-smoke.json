@@ -10,5 +10,16 @@
     "keys": 104,
     "modes": 19,
     "profiles": 3
+  },
+  "layout": {
+    "scrollHeight": 1272,
+    "frameBottom": 1271.671875,
+    "drawerBottom": 1271.671875,
+    "drawerHeight": 1271.671875,
+    "modesBottom": 1195.484375,
+    "lightMainBottom": 1195.484375,
+    "viewportHeight": 1020,
+    "sidebarReachesPageBottom": true,
+    "modeCardMatchesRightColumnBottom": true
   }
 }

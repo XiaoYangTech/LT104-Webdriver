@@ -118,7 +118,7 @@
       "local_profiles": 3,
       "navigation_items": 4,
       "primary_color": "#2196F3",
-      "design": "left navigation drawer + Material Design 2 workspace; landing hero removed",
+      "design": "left navigation drawer + Material Design 2 workspace; full-height drawer and stretched light-mode card; landing hero removed",
       "nav_items": [
         "灯光模式",
         "音乐律动",
@@ -127,7 +127,18 @@
       ],
       "per_key_feature_removed": true,
       "brand_mark": "Material Icons keyboard glyph",
-      "license": "MIT"
+      "license": "MIT",
+      "layout": {
+        "scroll_height": 1272,
+        "viewport_height": 1020,
+        "frame_bottom": 1271.67,
+        "drawer_bottom": 1271.67,
+        "modes_bottom": 1195.48,
+        "light_main_bottom": 1195.48,
+        "sidebar_reaches_page_bottom": true,
+        "mode_card_matches_right_column_bottom": true,
+        "style_cache_version": "20270101-5"
+      }
     },
     "webhid_live": {
       "finished_at_utc": "2026-12-25T11:25:44.121Z",

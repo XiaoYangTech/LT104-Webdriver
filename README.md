@@ -119,3 +119,10 @@ node tools/ui_phase2_smoke.mjs
 本项目由 [亿方运维](https://www.yfyw.top) 制作，欢迎关注 B 站 [小杨聊科技](https://space.bilibili.com/413043448)。
 
 源码采用 [MIT License](LICENSE) 开源。
+
+## 项目开源地址
+
+- **CNB**：<https://cnb.cool/InspireWorks/LT104-Webdriver>
+- **GitHub**：<https://github.com/XiaoYangTech/LT104-Webdriver>
+
+如果这个项目对你有帮助，欢迎点个 ⭐ **Star** 支持一下！

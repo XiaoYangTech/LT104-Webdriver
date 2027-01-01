@@ -42,6 +42,25 @@ try {
   assert.equal(await page.locator("#activeModeName").textContent(), "随波逐流");
   assert.match(await page.locator("#packetHex").textContent(), /^07 ff ff 04 05 03 00 00/);
   assert.equal(await page.locator("#draftBadge").textContent(), "未同步");
+  const layoutBoxes = await page.evaluate(() => {
+    const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const frame = box(".app-frame");
+    const drawer = box(".app-drawer");
+    const modes = box(".modes-panel");
+    const lightMain = box(".light-main");
+    return {
+      scrollHeight: document.documentElement.scrollHeight,
+      frameBottom: frame.bottom,
+      drawerBottom: drawer.bottom,
+      drawerHeight: drawer.height,
+      modesBottom: modes.bottom,
+      lightMainBottom: lightMain.bottom,
+      viewportHeight: innerHeight,
+    };
+  });
+  assert.ok(Math.abs(layoutBoxes.drawerBottom - layoutBoxes.frameBottom) <= 1, `sidebar must reach page bottom: drawer=${layoutBoxes.drawerBottom}, frame=${layoutBoxes.frameBottom}`);
+  assert.ok(layoutBoxes.drawerHeight >= layoutBoxes.viewportHeight, "sidebar must be at least viewport height");
+  assert.ok(Math.abs(layoutBoxes.modesBottom - layoutBoxes.lightMainBottom) <= 1, `mode card must fill to the right column bottom: modes=${layoutBoxes.modesBottom}, main=${layoutBoxes.lightMainBottom}`);
   const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(desktopOverflow <= 0, `desktop horizontal overflow ${desktopOverflow}`);
   await page.screenshot({ path: path.join(shots, "01-desktop-default.png"), fullPage: true });
@@ -80,7 +99,7 @@ try {
   const capabilities = await page.evaluate(() => ({ webhid: "hid" in navigator, ua: navigator.userAgent, secure: isSecureContext }));
   assert.equal(capabilities.webhid, true);
   assert.equal(capabilities.secure, true);
-  fs.writeFileSync(path.join(root, "evidence", "ui-smoke.json"), JSON.stringify({ ok: errors.length === 0, errors, capabilities, counts: { keys: 104, modes: 19, profiles: 3 } }, null, 2));
+  fs.writeFileSync(path.join(root, "evidence", "ui-smoke.json"), JSON.stringify({ ok: errors.length === 0, errors, capabilities, counts: { keys: 104, modes: 19, profiles: 3 }, layout: { ...layoutBoxes, sidebarReachesPageBottom: true, modeCardMatchesRightColumnBottom: true } }, null, 2));
   console.log(JSON.stringify({ ok: errors.length === 0, errors, capabilities, desktopOverflow, mobileOverflow }, null, 2));
   await mobile.close();
   await context.close();
